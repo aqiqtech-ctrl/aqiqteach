@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقنيات العقيق | Aqiq Tech</title>
+<meta name="description" content="Aqiq Tech — software products from Madinah: Bounsly loyalty, Aqiq POS and the Mushaf app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0d0c; --card:#1a1614; --line:#2c2522;
+    --text:#f3ece8; --muted:#a89a93;
+    --aqiq:#c2412d; --aqiq2:#e2774f; --gold:#d9a957;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;line-height:1.7}
+  body[dir="ltr"]{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(15,13,12,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem}
+  .gem{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--aqiq2),var(--aqiq) 55%,#7a1f14);box-shadow:0 0 18px rgba(194,65,45,.45);transform:rotate(45deg)}
+  .links{display:flex;gap:22px;align-items:center;font-size:.95rem;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+  .lang{border:1px solid var(--line);background:none;color:var(--text);padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem}
+  @media(max-width:700px){.links a{display:none}}
+
+  /* hero */
+  .hero{padding:110px 0 90px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-40% -20% auto;height:520px;background:radial-gradient(closest-side,rgba(194,65,45,.28),transparent);pointer-events:none}
+  .tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--gold);font-size:.85rem;margin-bottom:22px}
+  h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.2;font-weight:800;margin-bottom:18px}
+  h1 span{background:linear-gradient(90deg,var(--aqiq2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.12rem;max-width:620px;margin:0 auto 34px}
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{padding:13px 26px;border-radius:12px;font-weight:600}
+  .btn.primary{background:var(--aqiq);color:#fff}
+  .btn.primary:hover{background:var(--aqiq2)}
+  .btn.ghost{border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--muted)}
+
+  /* sections */
+  section{padding:80px 0}
+  .head{text-align:center;margin-bottom:46px}
+  .head h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:8px}
+  .head p{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:.25s}
+  .card:hover{border-color:var(--aqiq);transform:translateY(-4px)}
+  .icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:1.5rem;background:rgba(194,65,45,.14);margin-bottom:16px}
+  .card h3{font-size:1.25rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.97rem}
+  .status{display:inline-block;margin-top:14px;font-size:.8rem;color:var(--gold);border:1px solid rgba(217,169,87,.35);padding:3px 10px;border-radius:999px}
+
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .about h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:14px}
+  .about p{color:var(--muted);margin-bottom:12px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+  .stat b{display:block;font-size:1.9rem;color:var(--aqiq2)}
+  .stat span{color:var(--muted);font-size:.9rem}
+  @media(max-width:800px){.about{grid-template-columns:1fr}}
+
+  .cta{background:linear-gradient(135deg,#2a110c,#1a1614);border:1px solid var(--line);border-radius:24px;padding:56px 28px;text-align:center}
+  .cta h2{font-size:clamp(1.5rem,4vw,2.2rem);margin-bottom:10px}
+  .cta p{color:var(--muted);margin-bottom:26px}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body dir="rtl">
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><div class="gem"></div><span data-ar="تقنيات العقيق" data-en="Aqiq Tech">تقنيات العقيق</span></a>
+    <div class="links">
+      <a href="#products" data-ar="منتجاتنا" data-en="Products">منتجاتنا</a>
+      <a href="#about" data-ar="من نحن" data-en="About">من نحن</a>
+      <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+      <button class="lang" id="langBtn">English</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag" data-ar="من المدينة المنورة 🇸🇦" data-en="Built in Madinah 🇸🇦">من المدينة المنورة 🇸🇦</div>
+    <h1>
+      <span data-ar="حلول تقنية" data-en="Smart software">حلول تقنية</span><br>
+      <i style="font-style:normal" data-ar="تكبر مع نشاطك" data-en="that grows with your business">تكبر مع نشاطك</i>
+    </h1>
+    <p data-ar="نبني منتجات رقمية بسيطة وآمنة للمقاهي والمطاعم والمحلات الصغيرة — من الولاء ونقاط البيع إلى التطبيقات المجتمعية."
+       data-en="We build simple, secure digital products for cafés, restaurants and small businesses — from loyalty and point of sale to community apps.">
+      نبني منتجات رقمية بسيطة وآمنة للمقاهي والمطاعم والمحلات الصغيرة — من الولاء ونقاط البيع إلى التطبيقات المجتمعية.
+    </p>
+    <div class="btns">
+      <a href="#products" class="btn primary" data-ar="استكشف منتجاتنا" data-en="Explore products">استكشف منتجاتنا</a>
+      <a href="#contact" class="btn ghost" data-ar="تواصل معنا" data-en="Get in touch">تواصل معنا</a>
+    </div>
+  </div>
+</header>
+
+<section id="products">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-ar="منتجاتنا" data-en="Our products">منتجاتنا</h2>
+      <p data-ar="منتجات صُممت من واقع تشغيل أنشطة حقيقية" data-en="Designed from running real businesses">منتجات صُممت من واقع تشغيل أنشطة حقيقية</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🎟️</div>
+        <h3>Bounsly</h3>
+        <p data-ar="بطاقة ولاء واحدة لكل المقاهي والمطاعم والصالونات المشاركة — أختام وخصومات وشراكات بين الجيران، وتُضاف إلى المحفظة بدون تطبيق."
+           data-en="One loyalty card for every participating café, restaurant and salon — stamps, discounts and neighbor partnerships, right in your Wallet, no app needed.">
+          بطاقة ولاء واحدة لكل المقاهي والمطاعم والصالونات المشاركة — أختام وخصومات وشراكات بين الجيران، وتُضاف إلى المحفظة بدون تطبيق.
+        </p>
+        <span class="status" data-ar="تجريبي" data-en="Beta">تجريبي</span>
+      </div>
+      <div class="card">
+        <div class="icon">🧾</div>
+        <h3 data-ar="عقيق POS" data-en="Aqiq POS">عقيق POS</h3>
+        <p data-ar="نظام نقاط بيع وإدارة سحابي: المبيعات، المشتريات، المخزون، العملاء، التقارير، وقائمة إلكترونية للطلب والدفع."
+           data-en="Cloud point-of-sale and business management: sales, purchases, inventory, customers, reports, plus an e-menu for ordering and payment.">
+          نظام نقاط بيع وإدارة سحابي: المبيعات، المشتريات، المخزون، العملاء، التقارير، وقائمة إلكترونية للطلب والدفع.
+        </p>
+        <span class="status" data-ar="قيد التطوير" data-en="In development">قيد التطوير</span>
+      </div>
+      <div class="card">
+        <div class="icon">📖</div>
+        <h3 data-ar="المصحف الشريف" data-en="Mushaf App">المصحف الشريف</h3>
+        <p data-ar="تطبيق للمصحف بالرسم العثماني وفق صفحات مصحف المدينة النبوية."
+           data-en="A Quran app in Uthmani script following the Madinah Mushaf page layout.">
+          تطبيق للمصحف بالرسم العثماني وفق صفحات مصحف المدينة النبوية.
+        </p>
+        <span class="status" data-ar="قريبًا" data-en="Coming soon">قريبًا</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2 data-ar="من نحن" data-en="Who we are">من نحن</h2>
+      <p data-ar="تقنيات العقيق شركة تقنية ناشئة من المدينة المنورة، سُميت على وادي العقيق المبارك."
+         data-en="Aqiq Tech is a young technology company from Madinah, named after the blessed Valley of Al-Aqiq.">
+        تقنيات العقيق شركة تقنية ناشئة من المدينة المنورة، سُميت على وادي العقيق المبارك.
+      </p>
+      <p data-ar="بدأنا من داخل مقاهينا ومطاعمنا، فنحن نعرف ما يحتاجه صاحب النشاط: أدوات سهلة، أسعار عادلة تدفع فيها عندما تكسب، وخصوصية للعميل."
+         data-en="We started inside our own cafés and restaurants, so we know what owners need: easy tools, fair pay-as-you-grow pricing, and privacy for customers.">
+        بدأنا من داخل مقاهينا ومطاعمنا، فنحن نعرف ما يحتاجه صاحب النشاط: أدوات سهلة، أسعار عادلة تدفع فيها عندما تكسب، وخصوصية للعميل.
+      </p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3</b><span data-ar="منتجات" data-en="Products">منتجات</span></div>
+      <div class="stat"><b>24/7</b><span data-ar="سحابي بالكامل" data-en="Fully cloud">سحابي بالكامل</span></div>
+      <div class="stat"><b>AR · EN</b><span data-ar="ثنائي اللغة" data-en="Bilingual">ثنائي اللغة</span></div>
+      <div class="stat"><b>🔒</b><span data-ar="الخصوصية أولًا" data-en="Privacy first">الخصوصية أولًا</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <h2 data-ar="لنبنِ شيئًا معًا" data-en="Let's build something together">لنبنِ شيئًا معًا</h2>
+      <p data-ar="صاحب مقهى أو مطعم أو صالون؟ انضم لتجربة منتجاتنا مبكرًا." data-en="Own a café, restaurant or salon? Join our early access.">صاحب مقهى أو مطعم أو صالون؟ انضم لتجربة منتجاتنا مبكرًا.</p>
+      <!-- CHANGE this email to your real Aqiq Tech email -->
+      <a href="mailto:info@aqiqtech.com" class="btn primary" data-ar="راسلنا" data-en="Email us">راسلنا</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> <span data-ar="تقنيات العقيق — المدينة المنورة" data-en="Aqiq Tech — Madinah">تقنيات العقيق — المدينة المنورة</span></span>
+    <span>aqiqtech.com</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const btn = document.getElementById('langBtn');
+  function setLang(l){
+    const ar = l === 'ar';
+    document.documentElement.lang = l;
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    document.body.dir = ar ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar]').forEach(el => el.textContent = el.dataset[l]);
+    document.title = ar ? 'تقنيات العقيق | Aqiq Tech' : 'Aqiq Tech | تقنيات العقيق';
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('lang', l); } catch(e){}
+  }
+  btn.onclick = () => setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar');
+  try { if (localStorage.getItem('lang') === 'en') setLang('en'); } catch(e){}
+</script>
+</body>
+</html>
